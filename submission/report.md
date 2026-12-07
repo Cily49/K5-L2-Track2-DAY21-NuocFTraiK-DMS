@@ -9,6 +9,8 @@ The QC census is recorded in `qc/qc_input_before.yaml`, `qc/qc_input_after.yaml`
 ## Difficult cases and corrections
 
 - **c1 event boundaries:** before QC flagged a 29-frame yawn interval and a 3-frame eyes-closed interval as below their event thresholds. Both were corrected and no longer appear as after-check errors. The eyes-closed interval at frames 466–479 touches the clip boundary; it is retained as partial/pending, not a positive event.
+- **c1 eye transition:** at frame 86 both eyes and the aggregate eye state are `half`; the 71–85 closure spans only 15 frames, so no positive eyes-closed event is emitted there. Frames 188–193 show asymmetric eyes and use `eye=unknown` with reason `asymmetric`.
+- **c2 phone event:** the confirmed phone event spans frames 99–128 (30 frames). The c2r LaPa image has both eye clusters outside with reason `sunglasses`.
 - **c2r landmark visibility:** five `longmayphai` points on the LaPa image remain `occluded` with reason `hair`. Reviewer C accepted the estimated positions because the image provides evidence; the visibility flag is recorded as a false positive.
 - **c3 hand occlusion, frame 178:** all eight `mattrai` points remain `occluded` with `visibility_reason=hand`. Reviewer C accepted the estimates because the visible hand/face boundary provides evidence; the flag is recorded as a false positive.
 - **c3 event boundary:** the 16-frame eyes-closed interval at frames 125–140 meets the event threshold. The 8-frame interval at frames 472–479 touches the clip end; it is retained as partial/pending, not a positive event.

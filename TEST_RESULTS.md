@@ -196,3 +196,37 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Student workspace preparation (2026-12-07, NuocFTraiK)
+
+- Environment: Windows, Python 3.14.10; installed requirements in local `.venv/`.
+- `python -m pytest -q` using venv: **78 passed, 7 skipped**. Initial run: 77 passed, 7 skipped, 1 failed because `test_report_html_escapes` read UTF-8 HTML with the Windows default cp1252 encoding. Fixed the test to specify `encoding="utf-8"`; all assertions retained.
+- `python -m dms_lab preflight --cvat off`: **15 checks, 0 FAIL, 3 WARN** (FFmpeg, FFprobe and group manifest absent).
+- `python -m dms_lab demo rehearse --mode offline`: **PASS**. Synthetic demo only; not a live round-trip and not the group's submission. Report: `demo/runs/20261207T075934Z-rehearse-offline/rehearsal.json`.
+- `python -m dms_lab preflight --cvat on`: **16 checks, 1 FAIL, 3 WARN**; no CVAT credentials configured. Docker daemon was also unavailable (`docker ps` could not connect to Docker Desktop Linux engine).
+- Live rehearsal not run: no configured server/credentials and no explicit authorization for CVAT writes.
+- Group annotation/QC not run: no group package or group exports found in the Day21 folder, Downloads or Desktop. `submission/README.md` and `submission/report.md` are explicitly marked drafts; agreement, confirmed errors, review decisions and contributions remain unmeasured/unfilled.
+
+## Group g03 input checks (2026-12-07)
+
+- Extracted the supplied group ZIP. The manifest and frame map copied into the submission draft are identical to the package copies.
+- OpenCV with the FFmpeg backend verified 480 consecutive presentation timestamps at 30 fps in each of the three clips. Verified SHA-256 for the three videos and three LaPa stills, and checked dimensions for all 12 anchor images. The toolkit's `prepare` was not run because the standalone FFmpeg/FFprobe download timed out.
+- Offline preflight: 24 checks, 0 FAIL, 5 WARN for FFmpeg/FFprobe and three missing prepare sidecars.
+- Docker Desktop started the existing CVAT stack. The local API returned HTTP 200 and reported CVAT 2.84.0. Authenticated preflight failed because no credentials are configured in this checkout. Live rehearsal was not run.
+- Group dry-runs planned six primary tasks and two c1 replica tasks with all required files present. Generated the blank QC form from the group manifest.
+- Pytest: 78 passed, 7 skipped. Offline rehearsal: PASS, synthetic demo only.
+
+Role D README update (2026-12-07): pytest 78 passed, 7 skipped. Offline demo rehearsal PASS. Live rehearsal was not run.
+
+Role D pre-label checks (2026-12-07). MediaPipe detected a face in each of 480 decoded source frames and all three overlap anchors. The local drafts pass the CVAT 2.84.0 XML parser with a stub frame map, with 23 track keyframes and 150 landmark points. No live import or round-trip was run. Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
+
+SAM3 CPU completed for all three overlap anchor images. All three face boxes passed bounds and visual checks. Regenerated XML drafts passed the local CVAT parser check.
+
+Role D live exports (2026-12-07): both annotations-only ZIPs exported by CVAT, sanitized and normalized. 480 states, 150 points on 3 images, and no normalization issues. QC reports 0 blockers, 0 errors and one review flag (partial eyes-closed event at frames 466–479). Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
+
+A/D overlap (2026-12-07): CVAT exports for A's c1 before and after normalized with zero normalization issues. A's QC flags went from 3 to 1. Intersect comparison covered 480 frames and 150 landmarks: 16 frames disagreed, 26 point positions exceeded tolerance, event F1 0.667. Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
+
+Revised A export (2026-12-07): frame 86 is half on all eye fields and the 71–86 interval has no eyes_closed event. A–D overlap gives 0/480 disagreeing frames and event F1 1.000 (one matched confirmed event, pending clip-boundary event excluded). Landmark position disagreements unchanged at 26/150. A c1 QC: 0 blockers, 0 errors and one partial-event review. Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
+
+Live c2 annotation exports (2026-12-07): two separate CVAT exports per round. State annotation XML matched across rounds. Landmark review added sunglasses and hair visibility reasons. The merged A+B after batch normalized with 960 state frames, 400 landmark rows and no normalization issues. Baseline QC: 0 errors, 0 blockers, 2 review flags. c2 phone event 99–128 (30 frames). Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
+c2 re-export after user review (2026-12-07): both annotations-only ZIPs refreshed and sanitized. State annotations unchanged; landmark image entries changed on all four images. Merged A+B after QC: 0 errors, 0 blockers, 2 review flags. Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
