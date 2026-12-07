@@ -230,3 +230,29 @@ Revised A export (2026-12-07): frame 86 is half on all eye fields and the 71–8
 
 Live c2 annotation exports (2026-12-07): two separate CVAT exports per round. State annotation XML matched across rounds. Landmark review added sunglasses and hair visibility reasons. The merged A+B after batch normalized with 960 state frames, 400 landmark rows and no normalization issues. Baseline QC: 0 errors, 0 blockers, 2 review flags. c2 phone event 99–128 (30 frames). Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
 c2 re-export after user review (2026-12-07): both annotations-only ZIPs refreshed and sanitized. State annotations unchanged; landmark image entries changed on all four images. Merged A+B after QC: 0 errors, 0 blockers, 2 review flags. Pytest: 78 passed, 7 skipped. Offline demo rehearsal: PASS.
+
+## Windows submission staging and repository verification (2026-12-07)
+
+| Check | Result |
+|---|---|
+| Group A/B/C annotations | Cleaned copies staged; before = 6 task ZIPs, after = 6 task ZIPs. `normalize`: 1,440 state frames and 600 landmark points for both rounds. Before `check`: 7 flags (3 errors, 4 review); after `check`: 4 review flags, 0 errors/blockers. Reviewer decisions are pending. |
+| D overlap | The wrapper archive contains the two valid after-CVAT annotations-only ZIPs (c1-r2 state, 480 frames; c1-r2 landmark, 3 anchors). `normalize`: 480 state frames, 150 points, 0 issues. Agreement against A: state fields identical on 480 frames; 1 eligible event matched; 26/150 landmark coordinates outside 5 px tolerance, NME 0.00895. Independent-work provenance is pending confirmation. |
+| `preflight --cvat off` | 24 checks, 0 FAIL, 0 WARN (FFmpeg path supplied for this run). |
+| `python -m pytest -q` / UTF-8 retry | Default Windows run: 77 passed, 7 skipped, 1 failed because `test_report_html_escapes` decoded UTF-8 HTML as CP1252. Rerun with `python -X utf8 -m pytest -q`: **78 passed, 7 skipped**. |
+| `demo rehearse --mode offline` | PASS. This validates the offline fixture only, not a live CVAT round-trip. |
+| Submission package | Draft `submission/` staged with sanitized exports, manifests, normalized outputs, QC reports, agreement, review-log seed, QC form template, README and report. Final QC review log decisions and `qc_summary.json` are still pending; no commit or push performed. |
+
+## Submission completion and final verification (2026-12-07)
+
+| Check | Result |
+|---|---|
+| Group QC disposition | Before: Rework (batch), based on the systemic missing driver ID and two confirmed short-event errors. After: Release under the lab's checked-set rule; 0 confirmed errors in 1,440 state frames, 600 landmark points, and 5 event records. |
+| Reviewer records | All seven before-QC flags have evidence and decisions in `submission/qc/review_log.csv`; four after review flags are dispositioned. The 54-row QC form is complete. |
+| D overlap point adjudication | All 26 c1 coordinate differences were reviewed individually; A selected in `submission/qc/landmark_adjudication.csv`. Raw A and D exports remain unchanged. |
+| `python -m dms_lab preflight --cvat off` (Python 3.13.3, FFmpeg 9.1 on PATH) | 24 checks, 0 FAIL, 0 WARN. |
+| `python -X utf8 -m pytest -q` (Python 3.13.3) | **84 passed, 1 skipped**. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS. Offline fixture only; no live CVAT run. |
+
+The QC Release result applies to this checked annotation set and does not claim accuracy against gold or real-world performance.
+
+Post-merge verification (2026-12-07): preflight 24 checks, 0 FAIL/WARN; pytest 84 passed, 1 skipped; offline rehearsal PASS; submission audit passed (14 annotation-only ZIPs, 54 QC-form rows, 7 review decisions, 26 overlap point decisions, QC Release).
