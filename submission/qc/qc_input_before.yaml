@@ -1,0 +1,11 @@
+﻿layers:
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 1, systemic: true}
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 0}
+  - {name: B_events, sample_n: 8, confirmed_errors: 2, critical_unresolved: 0}
+permission_ok: true
+reference_ok: true
+guideline_ok: true
+coverage_ok: true
+review_complete: true
+notes:
+  - Before-QC census from the complete three-clip A/B/C set; one missing driver_id and two event-duration errors were corrected before final export.

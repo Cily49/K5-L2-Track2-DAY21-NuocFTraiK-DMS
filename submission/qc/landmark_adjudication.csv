@@ -1,0 +1,27 @@
+﻿source_frame,image_name,skeleton,point_id,A_x,A_y,D_x,D_y,dx_D_minus_A,dy_D_minus_A,distance_px,A_visibility,D_visibility,adjudicated_to,decision,reviewer
+28,g03-c1_f00028.png,songmui,10,320.6,235.04,320.35,240.44,-0.25,5.4,5.41,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,matphai,23,352.28,235.73,350.5,241.0,-1.78,5.27,5.56,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moingoai,31,300.69,314.02,294.03,317.01,-6.66,2.99,7.3,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moingoai,32,312.86,312.51,305.11,313.92,-7.75,1.41,7.88,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moingoai,34,328.63,312.79,336.7,314.41,8.07,1.62,8.23,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moingoai,35,341.09,314.44,348.24,317.49,7.15,3.05,7.77,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moingoai,37,345.18,327.22,350.27,324.06,5.09,-3.16,5.99,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moingoai,38,333.06,329.38,338.5,328.44,5.44,-0.94,5.52,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+28,g03-c1_f00028.png,moitrong,42,295.28,320.87,289.98,321.14,-5.3,0.27,5.31,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,songmui,10,320.33,234.85,319.89,240.12,-0.44,5.27,5.29,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,mattrai,15,268.25,235.85,266.5,241.0,-1.75,5.15,5.44,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,matphai,23,352.23,235.86,350.5,241.0,-1.73,5.14,5.42,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,31,299.84,314.69,294.54,316.98,-5.3,2.29,5.77,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,32,313.28,312.36,304.7,314.71,-8.58,2.35,8.9,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,34,328.31,312.76,336.47,314.5,8.16,1.74,8.34,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,35,340.37,314.35,346.55,316.69,6.18,2.34,6.61,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,38,332.86,329.63,338.11,328.03,5.25,-1.6,5.49,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,40,313.2,328.93,304.94,327.91,-8.26,-1.02,8.32,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moingoai,41,299.46,327.48,293.97,324.81,-5.49,-2.67,6.1,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+81,g03-c1_f00081.png,moitrong,42,295.75,320.83,289.39,320.94,-6.36,0.11,6.36,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+191,g03-c1_f00191.png,matphai,23,350.91,232.21,357.62,232.35,6.71,0.14,6.71,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+191,g03-c1_f00191.png,moingoai,32,311.89,313.22,304.16,314.75,-7.73,1.53,7.88,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+191,g03-c1_f00191.png,moingoai,34,329.13,313.33,338.63,314.57,9.5,1.24,9.58,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+191,g03-c1_f00191.png,moingoai,35,340.8,314.95,348.57,317.73,7.77,2.78,8.25,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+191,g03-c1_f00191.png,moingoai,37,344.29,326.79,349.67,323.92,5.38,-2.87,6.1,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
+191,g03-c1_f00191.png,moingoai,38,332.27,329.26,339.25,327.79,6.98,-1.47,7.13,visible,visible,A,Use A coordinates; visual overlay places A closer to visible contour / evenly spaced landmark path than D.,C
